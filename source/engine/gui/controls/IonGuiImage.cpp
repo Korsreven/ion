@@ -256,16 +256,35 @@ void GuiImage::Source(NonOwningPtr<graphics::materials::Material> image_enabled,
 	}
 	
 	auto &skin = static_cast<ImageSkin&>(*skin_);
+	auto has_source = image_enabled || image_disabled ||
+		image_focused || image_pressed || image_hovered;
 
-	//No image, create sprite
-	if (!skin.Image)
-		skin.Image.Object = CreateImage(image_enabled);
+	if (has_source)
+	{
+		//No image, create sprite
+		if (!skin.Image)
+			skin.Image.Object = CreateImage(image_enabled);
 
-	skin.Image.Enabled = image_enabled;
-	skin.Image.Disabled = image_disabled;
-	skin.Image.Focused = image_focused;
-	skin.Image.Pressed = image_pressed;
-	skin.Image.Hovered = image_hovered;
+		skin.Image.Enabled = image_enabled;
+		skin.Image.Disabled = image_disabled;
+		skin.Image.Focused = image_focused;
+		skin.Image.Pressed = image_pressed;
+		skin.Image.Hovered = image_hovered;
+	}
+	else
+	{
+		//Has image, remove sprite
+		if (skin.Image)
+		{
+			skin.Image->Owner()->Remove(*skin.Image.Object);
+			skin.Image.Object = nullptr;
+			skin.Image.Enabled = nullptr;
+			skin.Image.Disabled = nullptr;
+			skin.Image.Focused = nullptr;
+			skin.Image.Pressed = nullptr;
+			skin.Image.Hovered = nullptr;
+		}
+	}
 
 	SetState(state_);
 
