@@ -71,7 +71,7 @@ namespace ion::types
 
 			///@brief Move constructor (not trivially)
 			constexpr SuppressCopy(SuppressCopy<T> &&rhs) noexcept
-				requires !std::is_trivially_move_constructible_v<T> :
+				requires (!std::is_trivially_move_constructible_v<T>) :
 				value_{std::move(rhs.value_)}
 			{
 				//Empty
@@ -100,7 +100,7 @@ namespace ion::types
 
 			///@brief Move assignment (not trivially)
 			constexpr auto& operator=(SuppressCopy<T> &&rhs) noexcept
-				requires !std::is_trivially_move_constructible_v<T>
+				requires (!std::is_trivially_move_constructible_v<T>)
 			{
 				value_ = std::move(rhs.value_);
 				return *this;
