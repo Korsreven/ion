@@ -25,9 +25,6 @@ File:	IonRectangle.h
 #include "memory/IonNonOwningPtr.h"
 #include "types/IonTypes.h"
 
-#undef min
-#undef max
-
 namespace ion::graphics::scene::shapes
 {
 	using namespace utilities;

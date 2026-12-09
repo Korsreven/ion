@@ -27,8 +27,6 @@ File:	IonText.h
 #include "memory/IonNonOwningPtr.h"
 #include "types/IonTypes.h"
 
-#undef RGB
-
 namespace ion::graphics::fonts
 {
 	class TextManager; //Forward declaration

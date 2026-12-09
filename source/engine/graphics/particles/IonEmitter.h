@@ -33,8 +33,6 @@ File:	IonEmitter.h
 #include "utilities/IonMath.h"
 #include "utilities/IonRandom.h"
 
-#undef min
-
 namespace ion::graphics::materials
 {
 	class Material; //Forward declaration

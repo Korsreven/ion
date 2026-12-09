@@ -22,9 +22,6 @@ File:	IonTypes.h
 
 #include "IonTypeTraits.h"
 
-#undef min
-#undef max
-
 namespace ion::types
 {
 	/**

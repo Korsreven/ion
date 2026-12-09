@@ -21,9 +21,6 @@ File:	IonConvert.h
 #include <string>
 #include <string_view>
 
-#undef min
-#undef max
-
 ///@brief Namespace containing functions for converting a string to a number and vice versa
 namespace ion::utilities::convert
 {

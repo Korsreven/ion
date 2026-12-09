@@ -31,8 +31,6 @@ File:	IonRenderPrimitive.h
 #include "vertex/IonVertexDataView.h"
 #include "vertex/IonVertexDeclaration.h"
 
-#undef max
-
 namespace ion::graphics::materials
 {
 	class Material; //Forward declaration

@@ -30,8 +30,6 @@ File:	IonTextureManager.h
 #include "types/IonTypes.h"
 #include "utilities/IonStringUtility.h"
 
-#undef max
-
 namespace ion::graphics::textures
 {
 	namespace texture_manager

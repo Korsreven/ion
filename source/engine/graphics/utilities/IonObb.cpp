@@ -17,8 +17,6 @@ File:	IonObb.cpp
 #include "IonMatrix3.h"
 #include "graphics/IonGraphicsAPI.h"
 
-#undef max
-
 namespace ion::graphics::utilities
 {
 

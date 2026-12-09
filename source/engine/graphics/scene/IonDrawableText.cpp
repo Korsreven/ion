@@ -26,8 +26,6 @@ File:	IonDrawableText.cpp
 #include "graphics/utilities/IonObb.h"
 #include "query/IonSceneQuery.h"
 
-#undef min
-
 namespace ion::graphics::scene
 {
 

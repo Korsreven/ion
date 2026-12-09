@@ -23,8 +23,6 @@ File:	IonAssetLoader.h
 #include "types/IonTypes.h"
 #include "utilities/IonFileUtility.h"
 
-#undef max
-
 namespace ion::assets
 {
 	using namespace std::string_view_literals;

@@ -19,9 +19,6 @@ File:	IonTypeTraits.h
 #include <string_view>
 #include <type_traits>
 
-#undef min
-#undef max
-
 namespace ion::types
 {
 	namespace detail

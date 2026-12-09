@@ -21,9 +21,6 @@ File:	IonGuiScrollable.h
 #include "graphics/utilities/IonVector2.h"
 #include "memory/IonNonOwningPtr.h"
 
-#undef min
-#undef max
-
 namespace ion::gui::controls
 {
 	using namespace events::listeners;

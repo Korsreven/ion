@@ -20,8 +20,6 @@ File:	IonLight.cpp
 #include "graphics/IonGraphicsAPI.h"
 #include "query/IonSceneQuery.h"
 
-#undef max
-
 namespace ion::graphics::scene
 {
 

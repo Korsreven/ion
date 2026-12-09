@@ -20,8 +20,6 @@ File:	IonEngine.cpp
 #include "system/IonSystemUtility.h"
 #include "utilities/IonFileUtility.h"
 
-#undef max
-
 namespace ion
 {
 

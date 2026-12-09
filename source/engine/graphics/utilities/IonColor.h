@@ -22,9 +22,6 @@ File:	IonColor.h
 
 #pragma warning(disable : 4201) //nameless struct/union
 
-#undef RGB
-#undef CMYK
-
 namespace ion::graphics::utilities
 {
 	using namespace types::type_literals;

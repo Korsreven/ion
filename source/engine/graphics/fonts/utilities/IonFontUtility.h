@@ -27,8 +27,6 @@ File:	IonFontUtility.h
 #include "graphics/utilities/IonVector2.h"
 #include "types/IonTypes.h"
 
-#undef max
-
 ///@brief Namespace containing functions for measuring, truncating, word wrapping and parsing HTML formatted texts
 namespace ion::graphics::fonts::utilities
 {

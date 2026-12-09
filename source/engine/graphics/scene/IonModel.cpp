@@ -17,8 +17,6 @@ File:	IonModel.cpp
 #include "graphics/utilities/IonColor.h"
 #include "query/IonSceneQuery.h"
 
-#undef RGB
-
 namespace ion::graphics::scene
 {
 
