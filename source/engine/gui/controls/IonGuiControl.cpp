@@ -488,7 +488,10 @@ void GuiControl::Clicked() noexcept
 void GuiControl::Entered() noexcept
 {
 	if (state_ != ControlState::Pressed)
-		SetState(ControlState::Hovered);
+	{
+		if (enabled_)
+			SetState(ControlState::Hovered);
+	}
 
 	if (skin_)
 		PlaySound(skin_->Sounds.Entered);
@@ -502,7 +505,7 @@ void GuiControl::Exited() noexcept
 	{
 		if (focused_)
 			SetState(ControlState::Focused);
-		else
+		else if (enabled_)
 			SetState(ControlState::Enabled);
 	}
 
@@ -1167,7 +1170,8 @@ void GuiControl::Click() noexcept
 
 void GuiControl::Enter() noexcept
 {
-	if (!hovered_ && enabled_)
+	if (!hovered_ &&
+		(enabled_ || disabled_tooltip_))
 	{
 		if (auto owner = Owner(); !owner || owner->IsFocusable())
 		{
@@ -1339,7 +1343,7 @@ std::optional<Vector2> GuiControl::MinimumSize() const noexcept
 }
 
 
-std::optional<std::string> GuiControl::Tooltip(const Vector2 &point) const noexcept
+std::optional<std::string> GuiControl::EffectiveTooltip(const Vector2 &point) const noexcept
 {
 	if (caption_ && skin_)
 	{
@@ -1362,7 +1366,7 @@ std::optional<std::string> GuiControl::Tooltip(const Vector2 &point) const noexc
 		}
 	}
 
-	return Tooltip();
+	return EffectiveTooltip();
 }
 
 
@@ -1414,7 +1418,8 @@ GuiPanelContainer* GuiControl::Owner() const noexcept
 
 bool GuiControl::Intersects(const Vector2 &point) const noexcept
 {
-	if (node_ && visible_)
+	if (node_ && visible_ &&
+		(enabled_ || disabled_tooltip_))
 	{
 		//No custom defined hit boxes
 		if (std::empty(hit_boxes_))

@@ -443,6 +443,7 @@ namespace ion::gui::controls
 
 			std::optional<std::string> caption_;
 			std::optional<std::string> tooltip_;
+			std::optional<std::string> disabled_tooltip_;
 			std::optional<Vector2> caption_size_;
 			std::optional<Vector2> caption_margin_;
 			std::optional<Vector2> caption_padding_;
@@ -728,6 +729,12 @@ namespace ion::gui::controls
 			inline void Tooltip(std::optional<std::string> text) noexcept
 			{
 				tooltip_ = std::move(text);
+			}
+
+			///@brief Sets the disabled tooltip text (hint) for this control to the given text
+			inline void DisabledTooltip(std::optional<std::string> text) noexcept
+			{
+				disabled_tooltip_ = std::move(text);
 			}
 
 
@@ -1033,9 +1040,23 @@ namespace ion::gui::controls
 				return tooltip_;
 			}
 
-			///@brief Returns the tooltip text (hint) for this control at the given point
-			///@details Returns nullopt if this control has no tooltip
-			[[nodiscard]] std::optional<std::string> Tooltip(const Vector2 &point) const noexcept;
+			///@brief Returns the disabled tooltip text (hint) for this control
+			///@details Returns nullopt if this control has no disabled tooltip
+			[[nodiscard]] inline auto& DisabledTooltip() const noexcept
+			{
+				return disabled_tooltip_;
+			}
+
+			///@brief Returns the effective tooltip text (hint) for this control
+			///@details Returns nullopt if this control has no effective tooltip
+			[[nodiscard]] inline auto& EffectiveTooltip() const noexcept
+			{
+				return !enabled_ ? disabled_tooltip_ : tooltip_;
+			}
+
+			///@brief Returns the effective tooltip text (hint) for this control at the given point
+			///@details Returns nullopt if this control has no effective tooltip
+			[[nodiscard]] std::optional<std::string> EffectiveTooltip(const Vector2 &point) const noexcept;
 
 
 			///@brief Returns the caption size for this control

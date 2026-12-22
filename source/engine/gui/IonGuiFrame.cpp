@@ -284,10 +284,10 @@ void GuiFrame::Entered(controls::GuiControl &control) noexcept
 		hovered_control_ = &control;
 
 		//Show tooltip (if any)
-		if (control.Tooltip())
+		if (control.EffectiveTooltip())
 		{
 			if (auto owner = Owner(); owner && owner->ActiveTooltip())
-				owner->ActiveTooltip()->Show(*control.Tooltip());
+				owner->ActiveTooltip()->Show(*control.EffectiveTooltip());
 		}
 	}
 }
@@ -793,10 +793,10 @@ bool GuiFrame::MouseMoved(Vector2 position) noexcept
 			//Show/hide tooltip (if any changes)
 			if (auto owner = Owner(); owner && owner->ActiveTooltip())
 			{
-				if (auto tooltip = hovered_control_->Tooltip(position); tooltip)
+				if (auto tooltip = hovered_control_->EffectiveTooltip(position); tooltip)
 				{
 					if (owner->ActiveTooltip()->Caption() != tooltip ||
-						(!owner->ActiveTooltip()->IsVisible() && hovered_control_->Tooltip() != tooltip))
+						(!owner->ActiveTooltip()->IsVisible() && hovered_control_->EffectiveTooltip() != tooltip))
 						owner->ActiveTooltip()->Show(*tooltip);
 					
 					return true; //Consumed

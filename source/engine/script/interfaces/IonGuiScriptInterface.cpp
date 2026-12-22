@@ -206,6 +206,7 @@ ClassDefinition get_gui_control_class()
 		.AddProperty("caption-overflow", {"no-wrap"s, "no-wrap-ellipsis"s, "wrap"s})
 		.AddProperty("caption-padding", ParameterType::Vector2)
 		.AddProperty("caption-size", ParameterType::Vector2)
+		.AddProperty("disabled-tooltip", ParameterType::String)
 		.AddProperty("enabled", ParameterType::Boolean)
 		.AddProperty("focusable", ParameterType::Boolean)
 		.AddProperty("focused", ParameterType::Boolean)
@@ -719,6 +720,8 @@ void set_control_properties(const script_tree::ObjectNode &object, controls::Gui
 			control.CaptionPadding(property[0].Get<ScriptType::Vector2>()->Get());
 		else if (property.Name() == "caption-size")
 			control.CaptionSize(property[0].Get<ScriptType::Vector2>()->Get());
+		else if (property.Name() == "disabled-tooltip")
+			control.DisabledTooltip(property[0].Get<ScriptType::String>()->Get());
 		else if (property.Name() == "enabled")
 			control.Enabled(property[0].Get<ScriptType::Boolean>()->Get());
 		else if (property.Name() == "focusable")
